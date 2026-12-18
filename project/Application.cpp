@@ -428,11 +428,13 @@ void Application::run() {
         );
 
         // == using made oop interfaces ==
+        //getting current active scene
         Scene* activeScene = scenes[activeSceneIdx].get();
 
+        // update transforamtion matrix for animation of objects
         activeScene->update(glfwGetTime()); //update transformacnich matic
 
-        //wasd
+        //Camera - wasd - checking every iteration for continues press of the key
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
             distance = speed * deltaTime;
             activeScene->getCamera().moveForward(distance);
@@ -450,13 +452,14 @@ void Application::run() {
             activeScene->getCamera().moveRight(-distance);
         }
 
-        //mouse movement -> solved by callback
+        //Camera - mouse movement for camera -> solved by callback
 
-        shaderProgram->use();
+        //view and projection matrix to GPU -
+/*      shaderProgram->use();
         shaderProgram->setMat4("viewMatrix", activeScene->getCamera().getViewMatrix());
         shaderProgram->setMat4("projectionMatrix", activeScene->getCamera().getProjectionMatrix());
-
-        activeScene->draw();
+*///--> pres parametry se preda regerence, tedy zavislostni vztah
+        activeScene->draw(activeScene->getCamera().getProjectionMatrix(), activeScene->getCamera().getViewMatrix());
 
         // display result
         glfwSwapBuffers(window);
