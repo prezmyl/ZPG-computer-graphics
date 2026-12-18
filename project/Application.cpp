@@ -458,8 +458,10 @@ void Application::run() {
 /*      shaderProgram->use();
         shaderProgram->setMat4("viewMatrix", activeScene->getCamera().getViewMatrix());
         shaderProgram->setMat4("projectionMatrix", activeScene->getCamera().getProjectionMatrix());
-*///--> pres parametry se preda regerence, tedy zavislostni vztah
-        activeScene->draw(activeScene->getCamera().getProjectionMatrix(), activeScene->getCamera().getViewMatrix());
+*///--> passing view a projection metrix as parameters (dependency relation) to one place where model metrix is add
+        glm::mat4 projection = activeScene->getCamera().getProjectionMatrix();
+        glm::mat4 view = activeScene->getCamera().getViewMatrix();
+        activeScene->draw(projection, view );
 
         // display result
         glfwSwapBuffers(window);
