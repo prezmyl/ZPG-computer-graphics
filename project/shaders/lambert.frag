@@ -12,7 +12,7 @@ out vec4 FragColor;
 void main()
 {
 
-    vec3 worldLnorma`ightPosition = vec3 (0.0 ,10.0 ,0.0);
+    vec3 worldLightPosition = vec3 (0.0 ,10.0 ,0.0);
 
 //====== Lambert Light model ======
     //====== Ia - ambient part of
@@ -20,7 +20,7 @@ void main()
 
     //====== Id - difuse part of
     // L^ normalizovany(jednotkovy) vektor od fragmentu ke zdroji
-    vec3 directionToLight = normalize(worldLightPostion - worldPosition);
+    vec3 directionToLight = normalize(worldLightPosition - worldPosition);
     float diff = max(0, dot(directionToLight, worldSurfaceNormal));
     vec3 objectColor = vec3 (0.385 , 0.647 , 0.812);
     vec3 diffuse = diff * objectColor;
