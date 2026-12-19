@@ -20,8 +20,11 @@ void main()
 
     //====== Id - difuse part of
     // L^ normalizovany(jednotkovy) vektor od fragmentu ke zdroji
-    vec3 directionToLight = normalize(worldLightPosition - worldPosition);
-    float diff = max(0, dot(directionToLight, worldSurfaceNormal));
+    vec3 directionToLight = worldLightPosition - worldPosition;
+    // n.t = |n||t| cos(a) -> if normalize |n|=1,|t|= 1
+    // n.t = cos(a)
+    // dot product on normalize vecs (worldNormal went through interpolation during rasterization, do normalization again in this fragment shader)
+    float diff = max(0, dot(normalize(directionToLight), normalize(worldSurfaceNormal)));
     vec3 objectColor = vec3 (0.385 , 0.647 , 0.812);
     vec3 diffuse = diff * objectColor;
     //==== I = ambient + Id and alphaCanal = 1.0 -> nepruhledny
