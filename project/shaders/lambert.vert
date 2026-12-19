@@ -16,8 +16,9 @@ uniform mat4 projectionMatrix;
 void main()
 {
     // vec3 world_ = vec3(vezme prvni 3 z (mat4 * vec4(vec3, w)))
-    worldSurfaceNormal = vec3(modelMatrix * vec4(normal, 1.0));
     worldPosition =vec3( modelMatrix * vec4(position, 1.0)); //modelMatrix * local position = postion in world space for difuse part of Lambert
+    // normal transformation must take uniform transformation(unrate scaling) into account -> using normal matrix for transformation
+    worldSurfaceNormal = normalize(modelMatrix);
     // Convert normal components from [-1, 1] to [0, 1]
     //vertexColor = normal * 0.5 + 0.5;
 
