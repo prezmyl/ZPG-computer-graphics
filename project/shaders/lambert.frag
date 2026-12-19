@@ -3,7 +3,7 @@
 // inputs to this frag (are outputs from vertex shader)
 in vec3 vertexColor; //tuhle uz nebudem potrebovat az budem barvu pocitat ve frag
 in vec3 surfaceNormal;
-in vec3 worldPosition;
+in vec4 worldPosition;
 //in vec4 worldLightPosition;
 
 //output from this frag
