@@ -2,8 +2,8 @@
 
 // inputs to this frag (are outputs from vertex shader)
 //in vec3 vertexColor; //tuhle uz nebudem potrebovat az budem barvu pocitat ve frag
-in vec4 worldSurfaceNormal; //N^
-in vec4 worldPosition;
+in vec3 worldSurfaceNormal; //N^
+in vec3 worldPosition;
 
 
 //output from this frag
@@ -12,17 +12,18 @@ out vec4 FragColor;
 void main()
 {
 
-    vec4 lightPosition = vec4 (0.0 ,10.0 ,0.0, 1.0);
+    vec3 lightPosition = vec3 (0.0 ,10.0 ,0.0);
 
 //====== Lambert Light model ======
     //====== Ia - ambient part of
-    vec4 Ia = vec4(0.1, 0.1, 0.1, 1.0);
+    vec3 ambient = vec3(0.1, 0.1, 0.1);
 
     //====== Id - difuse part of
     // L^ normalizovany(jednotkovy) vektor od fragmentu ke zdroji
-    vec4 L = normalize(worldLightPostion - worldPosition);
-    vec4 Id = max(0, dot(L, worldSurfaceNormal));
-
-    //==== I = Ia + Id
-    FragColor = Ia + Id;
+    vec3 directionToLight = normalize(worldLightPostion - worldPosition);
+    float diff = max(0, dot(directionToLight, worldSurfaceNormal));
+    vec3 objectColor = vec3 (0.385 , 0.647 , 0.812);
+    vec3 diffuse = diff * objectColor;
+    //==== I = ambient + Id and alphaCanal = 1.0 -> nepruhledny
+    FragColor = vec4(ambient + diffuse, 1.0);
 }

@@ -4,8 +4,8 @@ layout (location = 0) in vec3 position;
 layout (location = 1) in vec3 normal;
 //output from vertex shader serves as input to fragment shader
 //out vec3 vertexColor;
-out vec4 worldSurfaceNormal;
-out vec4 worldPosition;
+out vec3 worldSurfaceNormal;
+out vec3 worldPosition;
 //out vec4 worldLightPosition;
 
 //uniform transformation matrices
@@ -15,8 +15,9 @@ uniform mat4 projectionMatrix;
 
 void main()
 {
-    worldSurfaceNormal = modelMatrix * vec4(normal, 1.0);
-    worldPosition = modelMatrix * vec4(position, 1.0); //modelMatrix * local position = postion in world space for difuse part of Lambert
+    // vec3 world_ = vec3(vezme prvni 3 z (mat4 * vec4(vec3, w)))
+    worldSurfaceNormal = vec3(modelMatrix * vec4(normal, 1.0));
+    worldPosition =vec3( modelMatrix * vec4(position, 1.0)); //modelMatrix * local position = postion in world space for difuse part of Lambert
     // Convert normal components from [-1, 1] to [0, 1]
     //vertexColor = normal * 0.5 + 0.5;
 

@@ -95,9 +95,9 @@ void Application::createResources() {
     sphereModel = std::make_unique<Model>(sphere, static_cast<GLsizei>(sizeof(sphere) / (6 * sizeof(float))));
 
     Shader vertexShader1(GL_VERTEX_SHADER,"shaders/normal.vert");
-    Shader vertexShader2(GL_VERTEX_SHADER,"shaders/normal2.vert");
+    Shader vertexShader2(GL_VERTEX_SHADER,"shaders/lambert.vert");
     Shader fragmentShader1(GL_FRAGMENT_SHADER, "shaders/normal.frag");
-    Shader fragmentShader2(GL_FRAGMENT_SHADER, "shaders/normal2.frag");
+    Shader fragmentShader2(GL_FRAGMENT_SHADER, "shaders/lambert.frag");
 
     auto shaderProgram1 = std::make_unique<ShaderProgram>(vertexShader1, fragmentShader1);
     addProgram(std::move(shaderProgram1));
