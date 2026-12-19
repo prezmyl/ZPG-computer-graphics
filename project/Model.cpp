@@ -55,7 +55,7 @@ Model::Model(const float *points, GLsizei vertexCount) : vertexCount(vertexCount
     // Vertex attribute 0
     glVertexAttribPointer(
         0,                  // atribute index
-        3,                  // x, y, z
+        3,                  // x, y, z position - interpreted in shaders
         GL_FLOAT,           // data type
         GL_FALSE,           // normalization
         6 * sizeof(float),  // size of One vertex
@@ -66,7 +66,7 @@ Model::Model(const float *points, GLsizei vertexCount) : vertexCount(vertexCount
     // Vertex attribute 1
     glVertexAttribPointer(
         1,                         // atribute index
-        3,                         // r, g, b
+        3,                         // x, y, z normal - interpreted in shaders
         GL_FLOAT,
         GL_FALSE,
         6 * sizeof(float),

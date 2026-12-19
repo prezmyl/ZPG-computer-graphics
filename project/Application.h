@@ -24,7 +24,7 @@ private:
     std::unique_ptr<Model> model;
     std::unique_ptr<Model> treeModel;
     std::unique_ptr<Model> sphereModel;
-    std::unique_ptr<ShaderProgram> shaderProgram;
+    std::vector<std::unique_ptr<ShaderProgram>> programs;
     std::vector<std::unique_ptr<Scene>> scenes;
     std::size_t activeSceneIdx = 0;
      // mouse movement states
@@ -42,6 +42,7 @@ public:
     void run();
 
     void addScene(std::unique_ptr<Scene> scene);
+    void addProgram(std::unique_ptr<ShaderProgram> program);
     void setActiveScene(std::size_t idx);
 
 

@@ -94,10 +94,15 @@ void Application::createResources() {
     treeModel = std::make_unique<Model>(tree, static_cast<GLsizei>(sizeof(tree) / (6 * sizeof(float))));
     sphereModel = std::make_unique<Model>(sphere, static_cast<GLsizei>(sizeof(sphere) / (6 * sizeof(float))));
 
-    Shader vertexShader(GL_VERTEX_SHADER,"shaders/normal.vert");
-    Shader fragmentShader(GL_FRAGMENT_SHADER, "shaders/normal.frag");
+    Shader vertexShader1(GL_VERTEX_SHADER,"shaders/normal.vert");
+    Shader vertexShader2(GL_VERTEX_SHADER,"shaders/normal2.vert");
+    Shader fragmentShader1(GL_FRAGMENT_SHADER, "shaders/normal.frag");
+    Shader fragmentShader2(GL_FRAGMENT_SHADER, "shaders/normal2.frag");
 
-    shaderProgram = std::make_unique<ShaderProgram>(vertexShader, fragmentShader);
+    auto shaderProgram1 = std::make_unique<ShaderProgram>(vertexShader1, fragmentShader1);
+    addProgram(std::move(shaderProgram1));
+    auto shaderProgram2 = std::make_unique<ShaderProgram>(vertexShader2, fragmentShader2);
+    addProgram(std::move(shaderProgram1));
 
     glm::vec3 position(5.0f, 1.0f, 12.0f);
     glm::vec3 target(0.0f, 0.0f, 0.0f);
@@ -110,6 +115,8 @@ void Application::createResources() {
         0.1f,
         100.0f
     );
+
+    //======================== SCENE 1 WOODS  ==============================
     auto sceneForest = std::make_unique<Scene>(camera);
     //addScene(std::move(sceneForest)); uz bych predal vlastnictvi scenes[0] a to bych musel pouzivat dale -> tohle presunu az nokonec a tam lokalni forestScene predam az do scenes[0]
     //==== GENERETED AI =====
@@ -135,7 +142,7 @@ void Application::createResources() {
 
         sceneForest->addObject(std::make_unique<DrawableObject>(
             mesh,
-            shaderProgram.get(),
+            programs[0].get(),
             std::move(transform)
         ));
     };
@@ -167,11 +174,11 @@ void Application::createResources() {
 
     addScene(std::move(sceneForest)); //az tady ji predam
 
-
-    auto sceneLogin = std::make_unique<Scene>(camera);
+// =================== SCENE 2 - EMPTY =====================
+    auto sceneLogin = std::make_unique<Scene>(camera); // copy of camera is made
     addScene(std::move(sceneLogin));
 
-// ======= SOLOAR SYSTEM============
+// =================== SCENE 3 - SOLOAR SYSTEM=====================
     auto sceneSolarSystem = std::make_unique<Scene>(camera);
 
     // ===== SUN =====
@@ -183,7 +190,7 @@ void Application::createResources() {
 
     sceneSolarSystem->addObject(std::make_unique<DrawableObject>(
         sphereModel.get(),
-        shaderProgram.get(),
+        programs[0].get(),
         std::move(sunTransform)
     ));
 
@@ -225,7 +232,7 @@ void Application::createResources() {
     // Register Earth
     sceneSolarSystem->addObject(std::make_unique<DrawableObject>(
         sphereModel.get(),
-        shaderProgram.get(),
+        programs[1].get(),
         std::move(earthTransform)
     ));
 
@@ -282,7 +289,7 @@ void Application::createResources() {
     sceneSolarSystem->addObject(
         std::make_unique<DrawableObject>(
             sphereModel.get(),
-            shaderProgram.get(),
+            programs[0].get(),
             std::move(moonTransform)
         )
     );
@@ -385,7 +392,7 @@ bool Application::initialize() {
 
 Application::~Application() {
     scenes.clear(); //clear all scenes followed by destruction of all means
-    shaderProgram.reset();
+    programs.clear();
     treeModel.reset();
     model.reset();
     sphereModel.reset();
@@ -474,6 +481,10 @@ void Application::run() {
 
 void Application::addScene(std::unique_ptr<Scene> scene) {
     scenes.push_back(std::move(scene));
+}
+
+void Application::addProgram(std::unique_ptr<ShaderProgram> program) {
+    programs.push_back(std::move(program));
 }
 
 void Application::setActiveScene(std::size_t idx) {
