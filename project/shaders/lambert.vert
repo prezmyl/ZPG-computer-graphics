@@ -3,8 +3,8 @@
 layout (location = 0) in vec3 position;
 layout (location = 1) in vec3 normal;
 //output from vertex shader serves as input to fragment shader
-out vec3 vertexColor;
-out vec3 surfaceNormal;
+//out vec3 vertexColor;
+out vec4 worldSurfaceNormal;
 out vec4 worldPosition;
 //out vec4 worldLightPosition;
 
@@ -15,16 +15,16 @@ uniform mat4 projectionMatrix;
 
 void main()
 {
-    surfaceNormal = normal;
+    worldSurfaceNormal = modelMatrix * vec4(normal, 1.0);
     worldPosition = modelMatrix * vec4(position, 1.0); //modelMatrix * local position = postion in world space for difuse part of Lambert
     // Convert normal components from [-1, 1] to [0, 1]
     //vertexColor = normal * 0.5 + 0.5;
 
-    if (gl_VertexID > 36443) {
+   /* if (gl_VertexID > 36443) {
         vertexColor = vec3(0.0, 1.0, 1.0); //  leaves
     } else {
         vertexColor = vec3(1.0, 0.0, 1.0); //  trunk
-    }
+    }*/
 
     // Transform vertex into clip space
     gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
