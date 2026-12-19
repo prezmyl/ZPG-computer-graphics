@@ -102,7 +102,7 @@ void Application::createResources() {
     auto shaderProgram1 = std::make_unique<ShaderProgram>(vertexShader1, fragmentShader1);
     addProgram(std::move(shaderProgram1));
     auto shaderProgram2 = std::make_unique<ShaderProgram>(vertexShader2, fragmentShader2);
-    addProgram(std::move(shaderProgram1));
+    addProgram(std::move(shaderProgram2));
 
     glm::vec3 position(5.0f, 1.0f, 12.0f);
     glm::vec3 target(0.0f, 0.0f, 0.0f);
