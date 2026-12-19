@@ -16,7 +16,7 @@ uniform mat4 projectionMatrix;
 void main()
 {
     surfaceNormal = normal;
-    vec4 worldPosition = modelMatrix * vec4(position, 1.0); //modelMatrix * local position = postion in world space for difuse part of Lambert
+    worldPosition = modelMatrix * vec4(position, 1.0); //modelMatrix * local position = postion in world space for difuse part of Lambert
     // Convert normal components from [-1, 1] to [0, 1]
     //vertexColor = normal * 0.5 + 0.5;
 
