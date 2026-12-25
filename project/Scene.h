@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "Camera.h"
+#include "Light.h"
 
 
 class Animation;
@@ -18,6 +19,7 @@ class Scene {
 private:
     std::vector<std::unique_ptr<DrawableObject>> objects;
     std::vector<std::unique_ptr<Animation>> animations;
+    std::vector<Light> lights;
     Camera camera;
 
 public:
@@ -25,6 +27,7 @@ public:
     ~Scene();
     void addObject(std::unique_ptr<DrawableObject> object);
     void addAnimation(std::unique_ptr<Animation> animation);
+    void addLight(Light& light);
     void draw(const glm::mat4& projection, const glm::mat4& view) const;
     void update(float time);
     Camera& getCamera();

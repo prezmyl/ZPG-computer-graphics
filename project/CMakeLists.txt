@@ -32,6 +32,8 @@ add_executable(project
         RotationAnimation.h
         Camera.cpp
         Camera.h
+        Light.cpp
+        Light.h
 )
 
 target_include_directories(project PRIVATE

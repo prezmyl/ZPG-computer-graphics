@@ -22,6 +22,10 @@ void Scene::addAnimation(std::unique_ptr<Animation> animation) {
     animations.push_back(std::move(animation));
 }
 
+void Scene::addLight(Light &light) {
+    lights.push_back(light);
+}
+
 void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {
     for (auto& object : objects) {
         object->draw(projection, view);

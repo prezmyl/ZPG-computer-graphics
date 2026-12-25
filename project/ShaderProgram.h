@@ -6,8 +6,10 @@
 #define PROJECT_SHADERPROGRAM_H
 
 
+#include <vector>
 #include <glm/ext/matrix_float4x4.hpp>
 
+#include "Light.h"
 #include "Shader.h"
 #include "glad/gl.h"
 
@@ -30,6 +32,7 @@ public:
 
     void use() const;
     void setMat4(const char* name, const glm::mat4& matrix) const; // transfer matrix to shader
+    void setLight(const std::vector<Light>& lights) const;
 };
 
 

@@ -1,5 +1,5 @@
 #version 330 core
-//VAO/VBO structuralization
+//from model - VAO/VBO structuralization
 layout (location = 0) in vec3 position;
 layout (location = 1) in vec3 normal;
 //output from vertex shader serves as input to fragment shader
@@ -8,10 +8,23 @@ out vec3 worldSurfaceNormal;
 out vec3 worldPosition;
 //out vec4 worldLightPosition;
 
-//uniform transformation matrices
+//from ShaderProgram(setMat4) - uniform transformation matrices
 uniform mat4 modelMatrix;
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
+
+//from ShaderProgram
+struct Light {
+    int type;
+    vec3 position;
+    vec3 direction;
+    vec3 color;
+    float intensity;
+    float radius;
+};
+
+uniform Light lights[10];
+uniform int lightCount;
 
 void main()
 {

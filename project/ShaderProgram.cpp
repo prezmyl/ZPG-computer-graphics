@@ -60,3 +60,21 @@ void ShaderProgram::setMat4(const char *name, const glm::mat4 &matrix) const {
     glUniformMatrix4fv(location, 1, GL_FALSE, ptr);
 
 }
+
+void ShaderProgram::setLight(const std::vector<Light>& lights) const {
+    std::string name = "Light";
+    for (int i = 0; i < lights.size(); i++) {
+        //jak se dotazat na adresu prvku v poli struktur na gpu
+        GLint location = glGetUniformLocation(id, name.c_str());
+        if (location == -1) {
+            std::cerr << "Uniform not found: " << name << '\n';
+            return;
+        }
+        //dpkoncit
+
+    }
+
+
+}
+
+
