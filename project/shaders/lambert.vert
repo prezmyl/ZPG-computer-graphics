@@ -29,7 +29,7 @@ uniform int lightCount;
 void main()
 {
 
-    worldLightPosition = vec3(modelMatrix * vec4(lights[0].position, 1.0));
+    worldLightPosition = lights[0].position; // light is already in world position //vec3(modelMatrix * vec4(lights[0].position, 1.0));
     // vec3 world_ = vec3(vezme prvni 3 z (mat4 * vec4(vec3, w)))
     worldPosition =vec3( modelMatrix * vec4(position, 1.0)); //modelMatrix * local position = postion in world space for difuse part of Lambert
     // normal transformation must take uniform transformation(unrate scaling) into account -> using normal matrix for transformation

@@ -69,7 +69,7 @@ void ShaderProgram::setLight(const std::vector<Light>& lights) const {
     // const float* ptr = glm::value_ptr(lights[0].getPosition());
     //glUniform3fv(location, 1, ptr);
     for (int i = 0; i < lights.size(); i++) {
-        std::string name = "Light["+ std::to_string(i) +"].position"; //find out uniform location by name,(string name offset representation) not by classic offset
+        std::string name = "lights["+ std::to_string(i) +"].position"; //find out uniform location by name,(string name offset representation) not by classic offset
         GLint location = glGetUniformLocation(id, name.c_str());
         if (location == -1) {
             std::cerr << "Uniform not found: " << name << '\n';
