@@ -75,7 +75,8 @@ void ShaderProgram::setLight(const std::vector<Light>& lights) const {
             std::cerr << "Uniform not found: " << name << '\n';
             return;
         }
-        const float* ptr = glm::value_ptr(lights[i].getPosition());
+        glm::vec3 position = lights[i].getPosition();
+        const float* ptr = glm::value_ptr(position); //ne const float* ptr = glm::value_ptr(lights[i].getPosition()); takhle ta zkopirovana hodnota hnde zanikne ukazatel na ni bude nplatny
         glUniform3fv(location, 1, ptr);
 
     }
