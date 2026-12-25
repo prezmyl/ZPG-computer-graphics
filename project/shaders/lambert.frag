@@ -4,6 +4,7 @@
 //in vec3 vertexColor; //tuhle uz nebudem potrebovat az budem barvu pocitat ve frag
 in vec3 worldSurfaceNormal; //N^
 in vec3 worldPosition;
+in vec3 worldLightPosition;
 
 
 //output from this frag
@@ -12,7 +13,7 @@ out vec4 FragColor;
 void main()
 {
 
-    vec3 worldLightPosition = vec3 (0.0 ,-10.0 ,0.0);
+    //vec3 worldLightPosition = vec3 (0.0 ,-10.0 ,0.0);
 
 //====== Lambert Light model ======
     //====== Ia - ambient part of

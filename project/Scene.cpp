@@ -22,7 +22,7 @@ void Scene::addAnimation(std::unique_ptr<Animation> animation) {
     animations.push_back(std::move(animation));
 }
 
-void Scene::addLight(Light &light) {
+void Scene::addLight(Light light) {
     lights.push_back(light);
 }
 

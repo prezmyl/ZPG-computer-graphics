@@ -23,9 +23,17 @@ private:
     float radius;
 
 public:
-    Light(LightType type, glm::vec3 direction, glm::vec3 color, float intensity); //Directional , Point
-  //  Light(LightType type, glm::vec3 position, glm::vec3 color, float intensity);//  Point
-    Light(LightType type, glm::vec3 position, glm::vec3 direction, glm::vec3 color, float intensity, float radius);// Spot
+    Light(LightType type, glm::vec3 position, glm::vec3 color, float intensity); // , Point
+  //  Light(LightType type, glm::vec3 direction, glm::vec3 color, float intensity);//  Directional
+    //Light(LightType type, glm::vec3 position, glm::vec3 direction, glm::vec3 color, float intensity, float radius);// Spot
+    LightType getType() const;
+    glm::vec3 getPosition() const;
+    glm::vec3 getDirection() const;
+    glm::vec3 getColor() const;
+    float getIntensity() const;
+    float getRadius() const;
+
+    glm::vec3 setPosition(glm::vec3 position);
 
 
 };

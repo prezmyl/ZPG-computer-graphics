@@ -117,7 +117,7 @@ void Application::createResources() {
     );
 
     //======================== SCENE 1 WOODS  ==============================
-    auto sceneForest = std::make_unique<Scene>(camera);
+    auto sceneForest = std::make_unique<Scene>(camera); //hodnotou do kosntruktoru
     //addScene(std::move(sceneForest)); uz bych predal vlastnictvi scenes[0] a to bych musel pouzivat dale -> tohle presunu az nokonec a tam lokalni forestScene predam az do scenes[0]
     //==== GENERETED AI =====
     // lambda func temporary for transforamtion
@@ -180,7 +180,8 @@ void Application::createResources() {
 
 // =================== SCENE 3 - SOLOAR SYSTEM=====================
     auto sceneSolarSystem = std::make_unique<Scene>(camera);
-
+    Light light = Light(POINT,glm::vec3 (0.0 ,-10.0 ,0.0), glm::vec3 (0.0 ,1.0 ,1.0), 1.0);
+    sceneSolarSystem->addLight(light);
     // ===== SUN =====
     auto sunTransform = std::make_unique<CompositeTransformation>();
 
