@@ -20,7 +20,7 @@ private:
 
 public:
     DrawableObject(Model* model, ShaderProgram* shaderProgram, std::unique_ptr<Transformation> transformation);
-    void draw(const glm::mat4 &projection, const glm::mat4 &view) const;
+    void draw(const glm::mat4 &projection, const glm::mat4 &view, const std::vector<Light>& lights) const;
 
 };
 

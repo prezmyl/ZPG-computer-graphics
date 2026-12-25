@@ -9,7 +9,7 @@
 
 DrawableObject::DrawableObject(Model *model, ShaderProgram *shaderProgram, std::unique_ptr<Transformation> transformation) : transformation(std::move(transformation)), model(model), shaderProgram(shaderProgram) {}
 
-void DrawableObject::draw(const glm::mat4 &projection, const glm::mat4 &view) const {
+void DrawableObject::draw(const glm::mat4 &projection, const glm::mat4 &view, const std::vector<Light>& lights) const {
     shaderProgram->use();
 
     // transfer matrix to GPU using uniforms
@@ -18,6 +18,7 @@ void DrawableObject::draw(const glm::mat4 &projection, const glm::mat4 &view) co
     shaderProgram->setMat4("viewMatrix", view);
     glm::mat4 matrix = transformation->getMatrix();
     shaderProgram->setMat4("modelMatrix", matrix);
+    shaderProgram->setLight(lights);
 
     model->draw();
 }

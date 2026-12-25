@@ -28,7 +28,7 @@ void Scene::addLight(Light light) {
 
 void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {
     for (auto& object : objects) {
-        object->draw(projection, view);
+        object->draw(projection, view, lights);
     }
 }
 
