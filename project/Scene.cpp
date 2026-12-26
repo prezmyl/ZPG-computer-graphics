@@ -33,8 +33,13 @@ void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {
 }
 
 void Scene::update(float time) {
+    //animation: abstrakce, kt. muze drzet polymorfismus
     for (auto& animation : animations) {
         animation->update(time);
+    }
+    //lights primo bez abstrakce: zatim
+    for (auto& light: lights) {
+        light.setPosition(glm::vec3(light.getPosition().x, light.getPosition().y + 0.01, light.getPosition().z));
     }
 }
 

@@ -31,7 +31,7 @@ float Light::getRadius() const {
     return radius;
 }
 
-glm::vec3 Light::setPosition(glm::vec3 position) {
+void Light::setPosition(glm::vec3 position) {
     this->position = position;
 }
 

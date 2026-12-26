@@ -33,7 +33,7 @@ public:
     float getIntensity() const;
     float getRadius() const;
 
-    glm::vec3 setPosition(glm::vec3 position);
+    void setPosition(glm::vec3 position);
 
 
 };
