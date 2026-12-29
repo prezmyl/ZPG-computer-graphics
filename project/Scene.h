@@ -28,7 +28,8 @@ public:
     ~Scene();
     void addObject(std::unique_ptr<DrawableObject> object);
     void addAnimation(std::unique_ptr<Animation> animation);
-    void addLight(Light light);
+
+    Light *addLight(Light light);
     void draw(const glm::mat4& projection, const glm::mat4& view) const;
     void update(float time);
     Camera& getCamera();

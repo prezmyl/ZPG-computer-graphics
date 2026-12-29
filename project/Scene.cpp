@@ -23,8 +23,9 @@ void Scene::addAnimation(std::unique_ptr<Animation> animation) {
     animations.push_back(std::move(animation));
 }
 
-void Scene::addLight(Light light) {
+Light *Scene::addLight(Light light) {
     lights.push_back(std::make_unique<Light>(light));
+    return lights.end()->get(); //ted na poslednim prvku je ulozen vlastni ukazatel na Light, ->get je metoda unique ptr, ktera vrati adresu Light na kterou ukazauje vlast. ukazatel
 }
 
 void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {
@@ -39,10 +40,10 @@ void Scene::update(float time) {
         animation->update(time);
     }
     //lights primo bez abstrakce: zatim
-    for (auto& light: lights) {
+  /*  for (auto& light: lights) {
     //    glm::vec1 dY(0.1 * time);
         light->setPosition(glm::vec3(light->getPosition().x, 0.1 * time , light->getPosition().z));
-    }
+    }*/
 }
 
 Camera & Scene::getCamera() {

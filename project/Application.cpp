@@ -131,8 +131,8 @@ void Application::createResources() {
 
             auto rotation = std::make_unique<Rotation>(glm::vec3(0.0f, 1.0f, 0.0f), 0.0f);
             auto animation = std::make_unique<RotationAnimation>(rotation.get(), 2.0f); //same rotation
-            sceneForest->addAnimation(std::move(animation)); //this is the use of the same rotation for animations colection
-            transform->addTransformation(std::move(rotation)); //same rotation
+            sceneForest->addAnimation(std::move(animation)); //this is the use of the same rotation for animations colection, passing ownship to scene
+            transform->addTransformation(std::move(rotation)); //same rotation, passing ownship of rotation to CompositeTransformation
 
         }
 
@@ -181,7 +181,8 @@ void Application::createResources() {
 // =================== SCENE 3 - SOLOAR SYSTEM=====================
     auto sceneSolarSystem = std::make_unique<Scene>(camera);
     Light light = Light(POINT,glm::vec3 (0.0 ,-10.0 ,0.0), glm::vec3 (0.0 ,1.0 ,1.0), 1.0);
-    sceneSolarSystem->addLight(light);
+    auto animation = sceneSolarSystem->addLight(light);
+    sceneSolarSystem->addAnimation(animation);
     // ===== SUN =====
     auto sunTransform = std::make_unique<CompositeTransformation>();
 
