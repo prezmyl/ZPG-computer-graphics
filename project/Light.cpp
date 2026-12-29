@@ -4,7 +4,7 @@
 
 #include "Light.h"
 
-Light::Light(LightType type, glm::vec3 position, glm::vec3 color, float intensity) : type(type), position(position), color(color), intensity(intensity) {
+Light::Light(LightType type, glm::vec3 position, glm::vec3 color, float intensity) : type(type), position(position), startPosition(position),color(color), intensity(intensity) {
 }
 
 LightType Light::getType() const {
@@ -13,6 +13,10 @@ LightType Light::getType() const {
 
 glm::vec3 Light::getPosition() const {
     return position;
+}
+
+glm::vec3 Light::getStartPosition() const {
+    return startPosition;
 }
 
 glm::vec3 Light::getDirection() const {

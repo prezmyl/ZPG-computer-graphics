@@ -8,5 +8,5 @@ LightAnimation::LightAnimation(Light *light, glm::vec3 speed) : light(light), sp
 }
 
 void LightAnimation::update(float time) {
-    light->setPosition(speed * time);
+    light->setPosition(light->getStartPosition() + speed * time);
 }

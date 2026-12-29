@@ -35,15 +35,12 @@ void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {
 }
 
 void Scene::update(float time) {
-    //animation: abstrakce, kt. muze drzet polymorfismus
+    //animation: abstraction to hold polymorfism
+    //Light is through LightsAnimation part of the animation
     for (auto& animation : animations) {
         animation->update(time);
     }
-    //lights primo bez abstrakce: zatim
-  /*  for (auto& light: lights) {
-    //    glm::vec1 dY(0.1 * time);
-        light->setPosition(glm::vec3(light->getPosition().x, 0.1 * time , light->getPosition().z));
-    }*/
+
 }
 
 Camera & Scene::getCamera() {
