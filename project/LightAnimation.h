@@ -8,7 +8,7 @@
 #include "Light.h"
 
 
-class LightAnimation : Animation {
+class LightAnimation : public Animation {
 private:
     Light* light;
     glm::vec3 speed;

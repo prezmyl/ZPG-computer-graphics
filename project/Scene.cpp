@@ -25,7 +25,7 @@ void Scene::addAnimation(std::unique_ptr<Animation> animation) {
 
 Light *Scene::addLight(Light light) {
     lights.push_back(std::make_unique<Light>(light));
-    return lights.end()->get(); //ted na poslednim prvku je ulozen vlastni ukazatel na Light, ->get je metoda unique ptr, ktera vrati adresu Light na kterou ukazauje vlast. ukazatel
+    return lights.back().get(); //ted na poslednim prvku je ulozen vlastni ukazatel na Light, ->get je metoda unique ptr, ktera vrati adresu Light na kterou ukazauje vlast. ukazatel
 }
 
 void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {

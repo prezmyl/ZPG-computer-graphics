@@ -33,6 +33,7 @@
 #include <random>
 
 #include "Camera.h"
+#include "LightAnimation.h"
 
 //static - callbacks
 static void error_callback(int error, const char* description)
@@ -181,8 +182,8 @@ void Application::createResources() {
 // =================== SCENE 3 - SOLOAR SYSTEM=====================
     auto sceneSolarSystem = std::make_unique<Scene>(camera);
     Light light = Light(POINT,glm::vec3 (0.0 ,-10.0 ,0.0), glm::vec3 (0.0 ,1.0 ,1.0), 1.0);
-    auto animation = sceneSolarSystem->addLight(light);
-    sceneSolarSystem->addAnimation(animation);
+    auto animation = std::make_unique<LightAnimation>(sceneSolarSystem->addLight(light), glm::vec3(0.0, 0.1, 0.0));
+    sceneSolarSystem->addAnimation(std::move(animation));
     // ===== SUN =====
     auto sunTransform = std::make_unique<CompositeTransformation>();
 
