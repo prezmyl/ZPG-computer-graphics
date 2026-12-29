@@ -17,9 +17,10 @@ class DrawableObject;
 
 class Scene {
 private:
+    //order of destruction is reversed to order of declaration (RAII,..) objects should not be destroy till some other object are using them
     std::vector<std::unique_ptr<DrawableObject>> objects;
+    std::vector<std::unique_ptr<Light>> lights;
     std::vector<std::unique_ptr<Animation>> animations;
-    std::vector<Light> lights;
     Camera camera;
 
 public:

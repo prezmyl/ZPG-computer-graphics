@@ -61,7 +61,7 @@ void ShaderProgram::setMat4(const char *name, const glm::mat4 &matrix) const {
 
 }
 
-void ShaderProgram::setLight(const std::vector<Light>& lights) const {
+void ShaderProgram::setLight(const std::vector<std::unique_ptr<Light>> &lights) const {
    /* int lightCount = lights.size();
     std::string name = "lightCount";
     GLint location = glGetUniformLocation(id, name.c_str());
@@ -75,7 +75,7 @@ void ShaderProgram::setLight(const std::vector<Light>& lights) const {
             std::cerr << "Uniform not found: " << name << '\n';
             return;
         }
-        glm::vec3 position = lights[i].getPosition();
+        glm::vec3 position = lights[i]->getPosition();
         const float* ptr = glm::value_ptr(position); //ne const float* ptr = glm::value_ptr(lights[i].getPosition()); takhle ta zkopirovana hodnota hnde zanikne ukazatel na ni bude nplatny
         glUniform3fv(location, 1, ptr);
 

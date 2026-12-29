@@ -6,6 +6,7 @@
 #define PROJECT_SHADERPROGRAM_H
 
 
+#include <memory>
 #include <vector>
 #include <glm/ext/matrix_float4x4.hpp>
 
@@ -32,7 +33,7 @@ public:
 
     void use() const;
     void setMat4(const char* name, const glm::mat4& matrix) const; // transfer matrix to shader
-    void setLight(const std::vector<Light>& lights) const;
+    void setLight(const std::vector<std::unique_ptr<Light>> &lights) const;
 };
 
 

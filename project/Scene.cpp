@@ -6,6 +6,7 @@
 
 #include "DrawableObject.h"
 #include <utility>
+#include <glm/gtc/vec1.hpp>
 
 #include "Animation.h"
 
@@ -23,7 +24,7 @@ void Scene::addAnimation(std::unique_ptr<Animation> animation) {
 }
 
 void Scene::addLight(Light light) {
-    lights.push_back(light);
+    lights.push_back(std::make_unique<Light>(light));
 }
 
 void Scene::draw(const glm::mat4& projection, const glm::mat4& view) const {
@@ -39,7 +40,8 @@ void Scene::update(float time) {
     }
     //lights primo bez abstrakce: zatim
     for (auto& light: lights) {
-        light.setPosition(glm::vec3(light.getPosition().x, light.getPosition().y + 0.01, light.getPosition().z));
+    //    glm::vec1 dY(0.1 * time);
+        light->setPosition(glm::vec3(light->getPosition().x, 0.1 * time , light->getPosition().z));
     }
 }
 
