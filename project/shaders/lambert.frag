@@ -26,14 +26,16 @@ out vec4 FragColor;
 void main()
 {
 
-    vec3 FragColorLightIncrement;
+    vec3 FragDiffuseIncrement = vec3(0.0,0.0, 0.0);
     //vec3 worldLightPosition = vec3 (0.0 ,-10.0 ,0.0);
-    for (int i = 0; i < lightCount; ++i){
-        //====== Lambert Light model ======
-        //====== Ia - ambient part of
-        vec3 ambient = vec3(0.1, 0.1, 0.1);
 
-        //====== Id - difuse part of
+    //====== Lambert Light model ======
+    //====== Ia - ambient part of
+    vec3 ambient = vec3(0.1, 0.1, 0.1);
+
+    //====== Id - diffuse part of individual light sources
+    for (int i = 0; i < lightCount; ++i){
+
         // L^ normalizovany(jednotkovy) vektor od fragmentu ke zdroji
         vec3 directionToLight = lights[i].position - worldPosition;
         // n.t = |n||t| cos(a) -> if normalize |n|=1,|t|= 1
@@ -43,7 +45,7 @@ void main()
         vec3 objectColor = vec3 (0.385, 0.647, 0.812);
         vec3 diffuse = diff * objectColor;
         //==== I = ambient + Id and alphaCanal = 1.0 -> nepruhledny
-        FragColorLightIncrement += ambient + diffuse;
+        FragDiffuseIncrement += diffuse;
     }
-    FragColor = vec4(FragColorLightIncrement, 1.0);
+    FragColor = vec4(FragDiffuseIncrement + ambient, 1.0);
 }
