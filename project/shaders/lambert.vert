@@ -6,30 +6,19 @@ layout (location = 1) in vec3 normal;
 //out vec3 vertexColor;
 out vec3 worldSurfaceNormal;
 out vec3 worldPosition;
-out vec3 worldLightPosition;
+//out vec3 worldLightPosition;
 
 //from ShaderProgram(setMat4) - uniform transformation matrices
 uniform mat4 modelMatrix;
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
 
-//from ShaderProgram
-struct Light {
-    int type;
-    vec3 position;
-    vec3 direction;
-    vec3 color;
-    float intensity;
-    float radius;
-};
 
-uniform Light lights[10];
-uniform int lightCount;
 
 void main()
 {
 
-    worldLightPosition = lights[0].position; // light is already in world position //vec3(modelMatrix * vec4(lights[0].position, 1.0));
+  //  worldLightPosition = lights[0].position; // light is already in world position //vec3(modelMatrix * vec4(lights[0].position, 1.0));
     // vec3 world_ = vec3(vezme prvni 3 z (mat4 * vec4(vec3, w)))
     worldPosition =vec3( modelMatrix * vec4(position, 1.0)); //modelMatrix * local position = postion in world space for difuse part of Lambert
     // normal transformation must take uniform transformation(unrate scaling) into account -> using normal matrix for transformation
