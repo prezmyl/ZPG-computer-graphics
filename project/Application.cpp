@@ -181,9 +181,12 @@ void Application::createResources() {
 
 // =================== SCENE 3 - SOLOAR SYSTEM=====================
     auto sceneSolarSystem = std::make_unique<Scene>(camera);
-    Light light = Light(POINT,glm::vec3 (0.0 ,-10.0 ,0.0), glm::vec3 (0.0 ,1.0 ,1.0), 1.0);
-    auto animation = std::make_unique<LightAnimation>(sceneSolarSystem->addLight(light), glm::vec3(0.0, 1.0, 0.0));
-    sceneSolarSystem->addAnimation(std::move(animation));
+    Light light1 = Light(POINT,glm::vec3 (0.0 ,-10.0 ,0.0), glm::vec3 (0.0 ,1.0 ,1.0), 1.0);
+    Light light2 = Light(POINT,glm::vec3 (0.0 ,+10.0 ,0.0), glm::vec3 (0.0 ,1.0 ,1.0), 1.0);
+    auto animation1 = std::make_unique<LightAnimation>(sceneSolarSystem->addLight(light1), glm::vec3(0.0, 1.0, 0.0));
+    auto animation2 = std::make_unique<LightAnimation>(sceneSolarSystem->addLight(light2), glm::vec3(0.0, -1.0, 0.0));
+    sceneSolarSystem->addAnimation(std::move(animation1));
+    sceneSolarSystem->addAnimation(std::move(animation2));
     // ===== SUN =====
     auto sunTransform = std::make_unique<CompositeTransformation>();
 
