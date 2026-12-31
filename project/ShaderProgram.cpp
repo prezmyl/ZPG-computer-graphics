@@ -62,9 +62,15 @@ void ShaderProgram::setMat4(const char *name, const glm::mat4 &matrix) const {
 }
 
 void ShaderProgram::setLight(const std::vector<std::unique_ptr<Light>> &lights) const {
-    int lightCount = lights.size();
+
     std::string name = "lightCount";
     GLint location = glGetUniformLocation(id, name.c_str());
+    if (location == -1) {
+        std::cerr << "Uniform not found: " << name << '\n';
+        return;
+    }
+    int lightCount = static_cast<int>(lights.size());
+    glUniform1i(location, lightCount);
 
     // const float* ptr = glm::value_ptr(lights[0].getPosition());
     //glUniform3fv(location, 1, ptr);
