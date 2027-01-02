@@ -36,6 +36,8 @@ add_executable(project
         Light.h
         LightAnimation.cpp
         LightAnimation.h
+        Material.cpp
+        Material.h
 )
 
 target_include_directories(project PRIVATE

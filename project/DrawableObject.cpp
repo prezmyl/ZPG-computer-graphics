@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <ranges>
 
-DrawableObject::DrawableObject(Model *model, ShaderProgram *shaderProgram, std::unique_ptr<Transformation> transformation) : transformation(std::move(transformation)), model(model), shaderProgram(shaderProgram) {}
+DrawableObject::DrawableObject(Model *model, ShaderProgram *shaderProgram, std::unique_ptr<Transformation> transformation, Material &material) : model(model), shaderProgram(shaderProgram), transformation(std::move(transformation)), material(material) {}
 
 void DrawableObject::draw(const glm::mat4 &projection, const glm::mat4 &view, const std::vector<std::unique_ptr<Light>>& lights) const {
     shaderProgram->use();

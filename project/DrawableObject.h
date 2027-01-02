@@ -7,6 +7,7 @@
 #include <memory>
 #include <vector>
 
+#include "Material.h"
 #include "Model.h"
 #include "ShaderProgram.h"
 #include "Transformation.h"
@@ -14,12 +15,13 @@
 
 class DrawableObject {
 private:
-    std::unique_ptr<Transformation> transformation;
     Model* model;
     ShaderProgram* shaderProgram;
+    std::unique_ptr<Transformation> transformation;
+    Material material;
 
 public:
-    DrawableObject(Model* model, ShaderProgram* shaderProgram, std::unique_ptr<Transformation> transformation);
+    DrawableObject(Model* model, ShaderProgram* shaderProgram, std::unique_ptr<Transformation> transformation, Material &material);
     void draw(const glm::mat4 &projection, const glm::mat4 &view, const std::vector<std::unique_ptr<Light>> &lights) const;
 
 };
