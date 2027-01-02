@@ -4,9 +4,15 @@ Tento soubor je průběžná mapa aktuálního pochopení získaného při prác
 
 Zdrojový kód a Git historie ukazují, **co se změnilo**. Checkpointy a konceptové poznámky zachycují, **proč se to změnilo a co bylo pochopeno**.
 
+**Aktuální priorita (2. 1. 2027):** dokončit **cvičení 6** (ambientní, Lambertův, Phongův a Blinn-Phongův model, čtyři koule, sluneční soustava, test změny poměru stran), uzavřít reprodukovatelnou verzi a teprve poté pokračovat v cvičení 10 (směrové světlo, reflektor, baterka). Doložený code HEAD před dokumentačním checkpointem: [`c4cace3`](https://github.com/prezmyl/ZPG-computer-graphics/commit/c4cace3fed316e74ff4224cc5b9770c9c85ade20). [Nový checkpoint](notes/checkpoints/2027-01-02--du03-osvetleni-phong-a-material.md) · [Koncept osvětlování a materiálu](notes/concepts/osvetleni-lambert-phong-a-material.md).
+
 ## Aktuální stav
 
 ### Samostatně prokázáno
+
+- **DU03 – světla a Phongův model (2. 1. 2027):** student rozlišil bodový zdroj (poloha) a směrový zdroj (směr), vlastními slovy odvodil opačný směr paprsku pro Lambertův vektor k vysílači, identifikoval potřebu polohy kamery a význam úhlu mezi odraženým směrem a směrem k pozorovateli. Navrhl rozšíření datového toku C++–GLSL a samostatné shadery. Jde o návrhové porozumění, ne ještě implementaci Phonga.
+- **DU03 – materiál (2. 1. 2027):** samostatně navrhl kompozici `DrawableObject`–`Material` 1:1 a hodnotový člen `Material material`, protože zatím není důvod pro polymorfismus či stabilní adresu materiálu. Návrh není v aktuálním kódu implementovaný.
+- **DU03 – více bodových světel (31. 12. 2026):** funkční předání počtu/pozic a součet příspěvků světel v Lambertově shaderu; student výslovně vizuálně potvrdil účinek dvou světel. Samostatnost každého detailu implementace není bez dalších důkazů automaticky prokázaná.
 
 - **DU03 – ovládání kamery (7.–9. 11.):** student samostatně zdůvodnil oddělení GLFW od `Camera`, zvolil `direction` jako zdroj pravdy (yaw/pitch lze dopočítat), experimentoval s `getActiveScene(): Scene&` a po skutečné zkušenosti s omezeným kurzorem navrhl použití `GLFW_CURSOR_DISABLED`. Úspěšné chování WASD a myši výslovně potvrdil; poznání konkrétních GLM/GLFW detailů bylo kombinací vlastní práce a nápověd.
 
@@ -33,6 +39,10 @@ Zdrojový kód a Git historie ukazují, **co se změnilo**. Checkpointy a koncep
 - Pro DU1 bylo vědomě rozhodnuto nezavádět `Scene` předčasně.
 
 ### Pochopeno s vedením
+
+- **DU03 – Phongovy složky (2. 1. 2027):** počáteční domněnka, že směr ke kameře ovlivňuje `Ia`, `Id` i `Is`, opravena: v základním lokálním modelu je přímo pozorovatelsky závislá zrcadlová složka; při konvenci `L` ke světlu používá GLSL `reflect(-L,N)`. Student správně následně popsal odražený směr a směr ke kameře.
+- **DU03 – oddělení světla a materiálu:** přednáška 5 rozlišuje intenzity zdrojů a odrazivosti povrchu, včetně `shininess`. Asistent upozornil, že členy `Light` nestačí pro kompletní Phongův materiál. Rozhodnutí o vlastnictví materiálu formuloval student.
+- **DU03 – konstrukce různých světel:** student rozpoznal možnou Factory, ale rozdíl mezi přetíženými konstruktory, pojmenovanými statickými továrními metodami a GoF Factory Method objasnil asistent; není důvod zavádět Factory jen kvůli aktuálnímu úkolu.
 
 - **DU03 – časování a posun (7. 11.):** první `long` a neinicializované `lastTime` nahrazeno po review inicializovaným `double` časem a `deltaTime` v sekundách; vyřešeno znaménko W/S, XZ projekce směru, `cross(forward, up)` pro pravý vektor a A/D. Samostatné znovuodvození vektorů neověřeno.
 - **DU03 – rotace a myš (7.–9. 11.):** student implementoval `rotate()` s yaw/pitch odvozenými z `direction`; s vedením opravil míchání stupňů/radiánů a volání rotace v každém snímku. V `onMouseMove()` byly opraveny lokální stavy `firstMouse/lastMouseX/Y` a zapomenutá aktualizace referenční polohy. Po registraci callbacku a povolení disabled cursor uživatel potvrzuje funkční ovládání.
@@ -73,6 +83,10 @@ Zdrojový kód a Git historie ukazují, **co se změnilo**. Checkpointy a koncep
 
 ### Potřebuje upevnit
 
+- **Cvičení 6 (aktuální blokující požadavky):** samostatný ambientní shader, Phong, Blinn-Phong, čtyři koule se středovým bodovým světlem, aktualizace sluneční soustavy, přidaný model a prokazatelné testy resize. `normal.frag` není čistě ambientní shader. Materiál i kamera-position uniform jsou dosud jen návrh.
+- **GLSL/uniformy světel:** `Light` již uchovává více parametrů, ale `setLight` do shaderu předává pouze `lightCount` a polohy; `direction/radius` nejsou v současném konstruktoru inicializované. Ověřit bezpečný kontrakt a limit GLSL pole 10, nepovažovat řešení cvičení 10 za hotové.
+- **Matematika odlesku:** samostatně implementovat a vysvětlit znaménko v `reflect(-L,N)`, normalizaci, exponent lesku, ošetření neosvětlené strany a Blinnův half-vektor. Nový build a cílené runtime testy zatím nevyhodnoceny.
+
 - **DU03 – kamera (stav 9. 11.):** základní WASD, rozhlížení myší a resize callback jsou **implementované a uživatelem funkčně ověřené**. Zbývá samostatně upevnit `direction`/yaw/pitch, pořadí `cross`, správné jednotky a rozdíl `getActiveScene(): Scene&` vs. návrat `Scene` hodnotou.
 - **DU03 – okrajové případy:** diagonální W+D má přibližně √2násobnou rychlost, případný svislý/nulový `direction` v konstruktoru není ošetřen; nemáme reset `firstMouse` po ztrátě fokusu ani převzetí počáteční velikosti přímo z framebufferu.
 - **DU03 – ověření:** test fungování po zúžení okna a rozhlížení myší potvrdil student. Nezávislý build, cílený test různých stavů dvou kamer a krajních vstupů nejsou doloženy.
@@ -97,6 +111,9 @@ Zdrojový kód a Git historie ukazují, **co se změnilo**. Checkpointy a koncep
 
 ### Další procvičení
 
+- **Nejbližší konkrétní krok (2. 1. 2027):** student sám vymezí minimální datový obsah `Material` pro Phongův model dle přednášky 5 a jeho význam; poté review a implementace. Neotevírat zatím reflektor, baterku ani Factory.
+- **Po implementaci:** porovnat čtyři modely na požadovaných koulích, zkontrolovat změnu poměru stran, dokumentovat běhové ověření a obhájit volbu uniformů; uzavřít code verzi (commit, případně tag).
+
 - **Nejbližší krok DU03 (9. 11.):** základní navigace je uzavřená podle uživatelského testu. Přejít k zadání osvětlení a před implementací samostatně navrhnout, kde bude světlo a jeho parametry, kdo předá údaje shaderu a co se počítá ve vertex/fragment shaderu. Později procvičit výjimečné stavy myši/rychlosti a odlišnou kameru každé scény.
 
 
@@ -115,6 +132,10 @@ Zdrojový kód a Git historie ukazují, **co se změnilo**. Checkpointy a koncep
 - Pro více animací ověřit rozdělení řízení času mezi `Application`, `Scene` a jednotlivé `Animation`; současná `Scene` již má `addAnimation()` a `update()`.
 
 ## Generalizovatelné programovací a návrhové principy
+
+- **Významová data vs. technický přenos:** Light popisuje zdroj, navržený Material odezvu povrchu, Camera pozorovatele; ShaderProgram jejich uniformy jen předává, není jejich vlastníkem. Rozlišit navržené a již implementované vztahy.
+- **Význam parametru před typem:** `position` a `direction` jsou oba `glm::vec3`, ale odlišují se významem; pouhé přejmenování parametrů nezakládá přetížení. Volit další abstrakci až podle konkrétní překážky.
+- **Požadavek → implementace → ověření → obhajoba:** vyzkoušený Lambert ani návrh materiálu nejsou dokončením cvičení 6; reprodukovatelnou verzi uzavírat podle skutečného zadání.
 
 - **Událost → interpretace → doménová operace:** GLFW čte klávesy a myš, Application převádí pixely/sekundy na požadovaný pohyb, Camera zná pouze prostorové operace bez závislosti na GLFW.
 - **Přírůstky vyžadují udržovaný referenční bod:** `now-lastTime` i `x-lastMouseX` jsou změny jen tehdy, když po zpracování aktualizujeme minulou hodnotu. Scope proměnné musí přežít mezi událostmi, pokud to vyžaduje její význam.
