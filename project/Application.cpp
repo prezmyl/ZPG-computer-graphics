@@ -116,6 +116,66 @@ void Application::createResources() {
         0.1f,
         100.0f
     );
+    // ===== MATERIALS =====
+
+    // Universal material for forest objects
+    Material matForest(
+        glm::vec3(0.10f, 0.12f, 0.08f),
+        glm::vec3(0.35f, 0.65f, 0.25f),
+        glm::vec3(0.08f, 0.08f, 0.08f),
+        8.0f
+    );
+
+    // Solar system
+    Material matSun(
+        glm::vec3(1.0f, 0.65f, 0.10f),
+        glm::vec3(1.0f, 0.65f, 0.10f),
+        glm::vec3(0.0f, 0.0f, 0.0f),
+        1.0f
+    );
+
+    Material matEarth(
+        glm::vec3(0.04f, 0.08f, 0.18f),
+        glm::vec3(0.15f, 0.40f, 0.85f),
+        glm::vec3(0.35f, 0.35f, 0.40f),
+        32.0f
+    );
+
+    Material matMoon(
+        glm::vec3(0.10f, 0.10f, 0.10f),
+        glm::vec3(0.55f, 0.55f, 0.55f),
+        glm::vec3(0.10f, 0.10f, 0.10f),
+        8.0f
+    );
+
+    // Four spheres - Phong/Blinn-Phong demonstration
+    Material matGold(
+        glm::vec3(0.24725f, 0.1995f, 0.0745f),
+        glm::vec3(0.75164f, 0.60648f, 0.22648f),
+        glm::vec3(0.628281f, 0.555802f, 0.366065f),
+        51.2f
+    );
+
+    Material matRuby(
+        glm::vec3(0.1745f, 0.01175f, 0.01175f),
+        glm::vec3(0.61424f, 0.04136f, 0.04136f),
+        glm::vec3(0.727811f, 0.626959f, 0.626959f),
+        76.8f
+    );
+
+    Material matEmerald(
+        glm::vec3(0.0215f, 0.1745f, 0.0215f),
+        glm::vec3(0.07568f, 0.61424f, 0.07568f),
+        glm::vec3(0.633f, 0.727811f, 0.633f),
+        76.8f
+    );
+
+    Material matPearl(
+        glm::vec3(0.25f, 0.20725f, 0.20725f),
+        glm::vec3(1.0f, 0.829f, 0.829f),
+        glm::vec3(0.296648f, 0.296648f, 0.296648f),
+        11.264f
+    );
 
     //======================== SCENE 1 WOODS  ==============================
     auto sceneForest = std::make_unique<Scene>(camera); //hodnotou do kosntruktoru
@@ -144,7 +204,8 @@ void Application::createResources() {
         sceneForest->addObject(std::make_unique<DrawableObject>(
             mesh,
             programs[0].get(),
-            std::move(transform)
+            std::move(transform),
+            matForest
         ));
     };
 
@@ -197,7 +258,8 @@ void Application::createResources() {
     sceneSolarSystem->addObject(std::make_unique<DrawableObject>(
         sphereModel.get(),
         programs[0].get(),
-        std::move(sunTransform)
+        std::move(sunTransform),
+        matSun
     ));
 
     // ===== EARTH =====
@@ -239,7 +301,8 @@ void Application::createResources() {
     sceneSolarSystem->addObject(std::make_unique<DrawableObject>(
         sphereModel.get(),
         programs[1].get(),
-        std::move(earthTransform)
+        std::move(earthTransform),
+        matEarth
     ));
 
 
@@ -296,7 +359,8 @@ void Application::createResources() {
         std::make_unique<DrawableObject>(
             sphereModel.get(),
             programs[0].get(),
-            std::move(moonTransform)
+            std::move(moonTransform),
+            matMoon
         )
     );
 

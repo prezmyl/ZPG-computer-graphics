@@ -11,6 +11,7 @@
 #include <glm/ext/matrix_float4x4.hpp>
 
 #include "Light.h"
+#include "Material.h"
 #include "Shader.h"
 #include "glad/gl.h"
 
@@ -33,7 +34,11 @@ public:
 
     void use() const;
     void setMat4(const char* name, const glm::mat4& matrix) const; // transfer matrix to shader
+    void setVec3(const char* name, const glm::vec3& vector) const;
+    void setInt(const char* name, int value) const;
+    void setFloat(const char* name, float value) const;
     void setLight(const std::vector<std::unique_ptr<Light>> &lights) const;
+    void setMaterial(const Material &material) const;
 };
 
 

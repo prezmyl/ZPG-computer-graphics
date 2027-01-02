@@ -1,0 +1,31 @@
+#version 330 core
+//from model - VAO/VBO structuralization
+layout (location = 0) in vec3 position;
+layout (location = 1) in vec3 normal;
+//output from vertex shader serves as input to fragment shader
+//out vec3 vertexColor;
+out vec3 worldSurfaceNormal;
+out vec3 worldPosition;
+//out vec3 worldLightPosition;
+
+//from ShaderProgram(setMat4) - uniform transformation matrices
+uniform mat4 modelMatrix;
+uniform mat4 viewMatrix;
+uniform mat4 projectionMatrix;
+
+
+
+void main()
+{
+
+  //  worldLightPosition = lights[0].position; // light is already in world position //vec3(modelMatrix * vec4(lights[0].position, 1.0));
+    // vec3 world_ = vec3(vezme prvni 3 z (mat4 * vec4(vec3, w)))
+    worldPosition =vec3( modelMatrix * vec4(position, 1.0)); //modelMatrix * local position = postion in world space for difuse part of Lambert
+    // normal transformation must take uniform transformation(unrate scaling) into account -> using normal matrix for transformation
+    mat3 normalMetrix = transpose(inverse(mat3(modelMatrix)));
+    worldSurfaceNormal = normalMetrix * normal;
+
+
+    // Transform vertex into clip space
+    gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+}
